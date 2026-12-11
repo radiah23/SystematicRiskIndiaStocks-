@@ -1,3 +1,4 @@
+/** Undirected weighted edge between two stocks. */
 public class Edge {
     private Node source;
     private Node target;
@@ -23,6 +24,6 @@ public class Edge {
 
     @Override
     public String toString() {
-        return source.getTicker() + " -> " + target.getTicker() + " (" + weight + ")";
+        return source.getTicker() + " -- " + target.getTicker() + " (" + weight + ")";
     }
 }

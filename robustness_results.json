@@ -1,0 +1,227 @@
+{
+  "java_vs_networkx_max_abs_diff": 8.452114008683509e-12,
+  "pagerank_vs_strength_spearman": [
+    0.929,
+    0.0
+  ],
+  "sweep": [
+    {
+      "correlation": "Raw returns",
+      "network": "|ρ| > 0.4",
+      "edges": 26,
+      "cross_sector": 10,
+      "unlinked": 2,
+      "top3": "SBIN, ICICIBANK, HDFCBANK",
+      "rho_beta": [
+        0.425,
+        0.07
+      ],
+      "rho_mes": [
+        0.495,
+        0.031
+      ]
+    },
+    {
+      "correlation": "Raw returns",
+      "network": "|ρ| > 0.5",
+      "edges": 12,
+      "cross_sector": 0,
+      "unlinked": 9,
+      "top3": "ICICIBANK, HDFCBANK, INFY",
+      "rho_beta": [
+        0.32,
+        0.182
+      ],
+      "rho_mes": [
+        0.343,
+        0.15
+      ]
+    },
+    {
+      "correlation": "Raw returns",
+      "network": "|ρ| > 0.6",
+      "edges": 9,
+      "cross_sector": 0,
+      "unlinked": 11,
+      "top3": "ICICIBANK, HDFCBANK, INFY",
+      "rho_beta": [
+        0.557,
+        0.013
+      ],
+      "rho_mes": [
+        0.6,
+        0.007
+      ]
+    },
+    {
+      "correlation": "Raw returns",
+      "network": "MST",
+      "edges": 18,
+      "cross_sector": 9,
+      "unlinked": 0,
+      "top3": "ICICIBANK, INFY, SBIN",
+      "rho_beta": [
+        0.295,
+        0.221
+      ],
+      "rho_mes": [
+        0.275,
+        0.254
+      ]
+    },
+    {
+      "correlation": "Market-adjusted",
+      "network": "|ρ| > 0.4",
+      "edges": 9,
+      "cross_sector": 0,
+      "unlinked": 10,
+      "top3": "CIPLA, INFY, HCLTECH",
+      "rho_beta": [
+        -0.576,
+        0.01
+      ],
+      "rho_mes": [
+        -0.563,
+        0.012
+      ]
+    },
+    {
+      "correlation": "Market-adjusted",
+      "network": "|ρ| > 0.5",
+      "edges": 2,
+      "cross_sector": 0,
+      "unlinked": 16,
+      "top3": "INFY, TCS, HCLTECH",
+      "rho_beta": [
+        0.006,
+        0.982
+      ],
+      "rho_mes": [
+        0.032,
+        0.897
+      ]
+    },
+    {
+      "correlation": "Market-adjusted",
+      "network": "|ρ| > 0.6",
+      "edges": 0,
+      "cross_sector": 0,
+      "unlinked": 19,
+      "top3": "-",
+      "rho_beta": null,
+      "rho_mes": null
+    },
+    {
+      "correlation": "Market-adjusted",
+      "network": "MST",
+      "edges": 18,
+      "cross_sector": 7,
+      "unlinked": 0,
+      "top3": "INFY, CIPLA, NESTLEIND",
+      "rho_beta": [
+        -0.24,
+        0.322
+      ],
+      "rho_mes": [
+        -0.214,
+        0.379
+      ]
+    }
+  ],
+  "out_of_sample": {
+    "train": "2020-01-02 to 2022-12-30",
+    "test": "2023-01-02 to 2024-12-31",
+    "threshold_0.5": {
+      "rho_beta": [
+        -0.151,
+        0.536
+      ],
+      "rho_mes": [
+        -0.081,
+        0.743
+      ]
+    },
+    "mst": {
+      "rho_beta": [
+        -0.123,
+        0.616
+      ],
+      "rho_mes": [
+        -0.047,
+        0.847
+      ]
+    }
+  },
+  "lead_lag": {
+    "pairs_tested": 342,
+    "raw": [
+      [
+        "ICICIBANK",
+        "HINDUNILVR",
+        -0.121
+      ],
+      [
+        "SBIN",
+        "HINDUNILVR",
+        -0.113
+      ],
+      [
+        "SBIN",
+        "ITC",
+        -0.113
+      ],
+      [
+        "TCS",
+        "ICICIBANK",
+        -0.118
+      ],
+      [
+        "WIPRO",
+        "HINDUNILVR",
+        -0.121
+      ],
+      [
+        "RELIANCE",
+        "ITC",
+        -0.135
+      ],
+      [
+        "ONGC",
+        "RELIANCE",
+        -0.125
+      ],
+      [
+        "ONGC",
+        "HINDUNILVR",
+        -0.19
+      ],
+      [
+        "ONGC",
+        "NESTLEIND",
+        -0.148
+      ],
+      [
+        "MARUTI",
+        "RELIANCE",
+        -0.121
+      ],
+      [
+        "MARUTI",
+        "HINDUNILVR",
+        -0.138
+      ],
+      [
+        "MARUTI",
+        "NESTLEIND",
+        -0.119
+      ]
+    ],
+    "market_adjusted": [
+      [
+        "KOTAKBANK",
+        "NESTLEIND",
+        0.123
+      ]
+    ]
+  }
+}

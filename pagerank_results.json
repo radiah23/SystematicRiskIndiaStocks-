@@ -1,42 +1,78 @@
 [
   {
-    "ticker": "WIPRO.NS",
-    "pagerank": 0.054910730229003606
-  },
-  {
-    "ticker": "TCS.NS",
-    "pagerank": 0.03754462516762501
-  },
-  {
-    "ticker": "SBIN.NS",
-    "pagerank": 0.034821253275000005
-  },
-  {
-    "ticker": "KOTAKBANK.NS",
-    "pagerank": 0.034412352646875005
-  },
-  {
-    "ticker": "INFY.NS",
-    "pagerank": 0.023796225000000004
-  },
-  {
     "ticker": "ICICIBANK.NS",
-    "pagerank": 0.023153625000000004
-  },
-  {
-    "ticker": "NESTLEIND.NS",
-    "pagerank": 0.022570950000000006
+    "pagerank": 0.10814953253439256
   },
   {
     "ticker": "HDFCBANK.NS",
-    "pagerank": 0.015000000000000003
+    "pagerank": 0.10168872318782712
   },
   {
-    "ticker": "HINDUNILVR.NS",
-    "pagerank": 0.015000000000000003
+    "ticker": "INFY.NS",
+    "pagerank": 0.0913082854124701
+  },
+  {
+    "ticker": "TCS.NS",
+    "pagerank": 0.08871132206630425
   },
   {
     "ticker": "HCLTECH.NS",
-    "pagerank": 0.015000000000000003
+    "pagerank": 0.08817119849714515
+  },
+  {
+    "ticker": "HINDUNILVR.NS",
+    "pagerank": 0.08810572687224616
+  },
+  {
+    "ticker": "NESTLEIND.NS",
+    "pagerank": 0.08810572687224616
+  },
+  {
+    "ticker": "WIPRO.NS",
+    "pagerank": 0.08423210151306523
+  },
+  {
+    "ticker": "KOTAKBANK.NS",
+    "pagerank": 0.07151816201728124
+  },
+  {
+    "ticker": "SBIN.NS",
+    "pagerank": 0.07106648974948374
+  },
+  {
+    "ticker": "RELIANCE.NS",
+    "pagerank": 0.013215859030837593
+  },
+  {
+    "ticker": "ONGC.NS",
+    "pagerank": 0.013215859030837593
+  },
+  {
+    "ticker": "POWERGRID.NS",
+    "pagerank": 0.013215859030837593
+  },
+  {
+    "ticker": "ITC.NS",
+    "pagerank": 0.013215859030837593
+  },
+  {
+    "ticker": "SUNPHARMA.NS",
+    "pagerank": 0.013215859030837593
+  },
+  {
+    "ticker": "DRREDDY.NS",
+    "pagerank": 0.013215859030837593
+  },
+  {
+    "ticker": "CIPLA.NS",
+    "pagerank": 0.013215859030837593
+  },
+  {
+    "ticker": "BHARTIARTL.NS",
+    "pagerank": 0.013215859030837593
+  },
+  {
+    "ticker": "MARUTI.NS",
+    "pagerank": 0.013215859030837593
   }
 ]

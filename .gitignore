@@ -6,3 +6,4 @@ build/
 *.egg-info/
 .Rproj.user/
 .Rhistory
+.pytest_cache/

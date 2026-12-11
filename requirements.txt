@@ -1,0 +1,11 @@
+# Python 3.11. Java 17+ for the PageRank engine (javac / java).
+yfinance==1.2.0
+pandas==2.3.3
+numpy==2.4.2
+scipy==1.17.1
+networkx==3.6.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+plotly==6.5.2
+streamlit==1.54.0
+pytest==9.2.0

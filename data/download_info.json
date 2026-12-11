@@ -1,0 +1,28 @@
+{
+  "source": "yfinance (auto_adjust=True)",
+  "start": "2010-01-01",
+  "end_exclusive": "2026-12-01",
+  "downloaded": "2026-12-11",
+  "tickers": [
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "KOTAKBANK.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "WIPRO.NS",
+    "HCLTECH.NS",
+    "RELIANCE.NS",
+    "ONGC.NS",
+    "POWERGRID.NS",
+    "HINDUNILVR.NS",
+    "ITC.NS",
+    "NESTLEIND.NS",
+    "SUNPHARMA.NS",
+    "DRREDDY.NS",
+    "CIPLA.NS",
+    "BHARTIARTL.NS",
+    "MARUTI.NS",
+    "^NSEI"
+  ]
+}

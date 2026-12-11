@@ -1,51 +1,42 @@
 import json
-import yfinance as yf
-import pandas as pd
+
 import numpy as np
-
-
-with open("pagerank_results.json", "r") as f:
-    pagerank_data = json.load(f)
-
-pr_df = pd.DataFrame(pagerank_data)
-print(pr_df)
-# download nifty 50 as market benchmark
-tickers = pr_df["ticker"].tolist()
-tickers.append("^NSEI")  # nifty 50
-
-raw = yf.download(tickers, start="2020-01-01", end="2024-12-31")
-closes = raw["Close"]
-returns = closes.pct_change().dropna()
-
-# compute beta for each stock vs nifty
-nifty_returns = returns["^NSEI"]
-betas = {}
-
-for ticker in pr_df["ticker"]:
-    stock_returns = returns[ticker]
-    covariance = np.cov(stock_returns, nifty_returns)[0][1]
-    market_variance = np.var(nifty_returns)
-    beta = covariance / market_variance
-    betas[ticker] = round(beta, 4)
-
-beta_df = pd.DataFrame(list(betas.items()), columns=["ticker", "beta"])
-
-# merge pagerank and beta
-merged = pr_df.merge(beta_df, on="ticker")
-print(merged.sort_values("pagerank", ascending=False))
-
-#The higher the pagrank score the higher the beta should be higher so we want to test that
-#To test that we are going to perform regression
-
+import pandas as pd
 from scipy import stats
 
-x = merged["pagerank"]
-y = merged["beta"]
+import market_data
 
-slope, intercept, r_value, p_value, std_err = stats.linregress(x, y)
+with open("pagerank_results.json", "r") as f:
+    pr_df = pd.DataFrame(json.load(f))
+print(pr_df)
 
-print(f"Slope: {round(slope, 4)}")
-print(f"R-squared: {round(r_value**2, 4)}")
-print(f"P-value: {round(p_value, 4)}")
+# same window as scrape_india.py, plus NIFTY 50 as the market benchmark (shared price cache)
+returns, _ = market_data.load_returns("2020-01-01", "2024-12-31")
 
-# Not significant. 
+# beta = cov(stock, market) / var(market), both with the same ddof
+nifty_returns = returns["^NSEI"]
+market_variance = nifty_returns.var(ddof=1)
+betas = {t: returns[t].cov(nifty_returns) / market_variance for t in pr_df["ticker"]}
+beta_df = pd.DataFrame(list(betas.items()), columns=["ticker", "beta"])
+
+merged = pr_df.merge(beta_df, on="ticker")
+print(merged.sort_values("pagerank", ascending=False).round(4).to_string(index=False))
+
+# Hypothesis: more central stocks (higher PageRank) carry more market risk (higher beta).
+# Test with a simple OLS regression of beta on PageRank across all stocks.
+res = stats.linregress(merged["pagerank"], merged["beta"])
+print(f"\nn = {len(merged)}")
+print(f"Slope: {res.slope:.4f}")
+print(f"R-squared: {res.rvalue ** 2:.4f}")
+print(f"P-value: {res.pvalue:.4f}")
+
+# Many stocks have no edges and share the same PageRank, so also check a rank correlation.
+rho, rho_p = stats.spearmanr(merged["pagerank"], merged["beta"])
+print(f"Spearman rho: {rho:.4f} (p = {rho_p:.4f})")
+
+if res.pvalue < 0.05:
+    print("\nPageRank and beta are significantly related at the 5% level.")
+else:
+    # With n = 19 (9 tied scores) the test has little power: absence of evidence, not evidence of absence.
+    print("\nNo evidence at the 5% level that PageRank and beta are related "
+          "(small sample; see robustness.py for threshold, market-adjusted and out-of-sample checks).")

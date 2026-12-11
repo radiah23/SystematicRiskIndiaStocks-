@@ -1,46 +1,39 @@
-import yfinance as yf
-import pandas as pd
-import numpy as np
+import csv
 
-#importing the stocks we want to see
-tickers = [
-    "HDFCBANK.NS", "ICICIBANK.NS", "SBIN.NS", "KOTAKBANK.NS",
-    "TCS.NS", "INFY.NS", "WIPRO.NS", "HCLTECH.NS",
-    "RELIANCE.NS", "ONGC.NS", "POWERGRID.NS",
-    "HINDUNILVR.NS", "ITC.NS", "NESTLEIND.NS",
-    "SUNPHARMA.NS", "DRREDDY.NS", "CIPLA.NS",
-    "BHARTIARTL.NS","MARUTI.NS"
-]
-#downloading the 5 yrs of data
-raw = yf.download(tickers, start="2020-01-01", end="2024-12-31")
-closes = raw["Close"]
+import market_data
 
-#computing the daily return and not having the nulls 
-returns = closes.pct_change().dropna()
+# 19 NSE large caps across 7 sectors (defined once in market_data.py)
+tickers = market_data.TICKERS
 
-#this is to come up with the correlation between the stocks 
+# 5 years of daily returns, 2020-2024, from the shared price cache (downloaded once)
+returns, _ = market_data.load_returns("2020-01-01", "2024-12-31")
+returns = returns[tickers]
+
+# pairwise correlation between the stocks' daily returns
 correlation_matrix = returns.corr()
-print(correlation_matrix)
+print(correlation_matrix.round(3))
 
 threshold = 0.5
-#we want to collect the edges 
+# collect undirected edges: one row per pair whose |correlation| clears the threshold
 edges = []
-
-for i in range(len(correlation_matrix.columns)):
-    for j in range(i+1, len(correlation_matrix.columns)):
-        stock_a = correlation_matrix.columns[i]
-        stock_b = correlation_matrix.columns[j]
+cols = correlation_matrix.columns
+for i in range(len(cols)):
+    for j in range(i + 1, len(cols)):
         weight = correlation_matrix.iloc[i, j]
         if abs(weight) > threshold:
-            edges.append((stock_a, stock_b, round(weight, 4)))
+            edges.append((cols[i], cols[j], round(float(weight), 4)))
 
-print(f"Total edges: {len(edges)}")
+print(f"Total edges: {len(edges)} of {len(cols) * (len(cols) - 1) // 2} possible pairs")
 print(edges[:10])
-
-import csv
 
 with open("edges.csv", "w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(["stock_a", "stock_b", "weight"])
-    for edge in edges:
-        writer.writerow(edge)
+    writer.writerows(edges)
+
+# write every stock, so stocks with no edges still appear in the network
+with open("nodes.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["ticker"])
+    for t in cols:
+        writer.writerow([t])

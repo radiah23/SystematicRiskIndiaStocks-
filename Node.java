@@ -4,7 +4,7 @@ public class Node {
 
     public Node(String ticker) {
         this.ticker = ticker;
-        this.pageRankScore = 1.0;
+        this.pageRankScore = 0.0;
     }
 
     public String getTicker() {
